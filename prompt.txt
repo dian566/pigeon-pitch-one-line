@@ -1,0 +1,6 @@
+Kata-kata pengguna yang memulai pengerjaan bounty ini (disalin verbatim dari chat, bukan karangan):
+
+- 23 Nov 2026 12:19 WIB: "pantau terus 24jam pake vps kalo ada bounty langsung join aja"
+- 24 Nov 2026 07:55 WIB: "garap begitu ada langsung garap aja tanpa nanya — yang gratis"
+
+Tugas bounty ini (diteruskan lewat cron watcher make.fun, 26 Nov 2026 03:25 WIB): kerjakan SATU bounty "Pigeon Pitch, One Line" (slug u-donrulezz-pigeon-pitch-one-line-af06c6cf) sampai SUBMIT — satu baris maks 200 karakter, bahasa Inggris: elevator pitch yang disampaikan seekor merpati kota ke investor untuk startup-nya.

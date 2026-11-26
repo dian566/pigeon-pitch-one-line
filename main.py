@@ -1,30 +1,39 @@
 #!/usr/bin/env python3
-"""Pigeon Pitch, One Line — entry for make.fun.
+"""Pigeon Pitch, One Line — second entry for make.fun.
 
-Writes the pigeon's elevator pitch to /output/entry.txt.
+This program writes one elevator pitch to /output/entry.txt: the line a
+city pigeon gives investors for its startup, PerchBnB, which rents out
+prime statue heads to tourists by the hour.
 
-The bounty gate requires UTF-8 text of 1 to 200 characters, not only
-white space, on a single line, so the program enforces all three before
-writing: non-empty, at most 200 characters, and no newline inside.
+The bounty gate only accepts UTF-8 text of 1 to 200 characters, not only
+white space, on a single line, so the program checks the pitch against
+all three rules before it writes anything.
 """
 
 import os
 
 PITCH = (
-    "I'm the coo-founder of CrumbDash: same-day crumb delivery by 10,000 "
-    "pigeons who never quit, never unionize, and poop on every statue for "
-    "free advertising. Investors, seed me before the seagulls do."
+    "I'm the coo-founder of PerchBnB: pigeons rent out prime statue heads "
+    "to tourists by the hour \u2014 zero cleaning fees, and the view comes "
+    "with a built-in security system that poops."
 )
 
 
-def pitch_it() -> None:
-    """Write the pitch to /output/entry.txt, nothing else."""
-    if not PITCH.strip() or len(PITCH) > 200 or "\n" in PITCH:
-        raise ValueError("pitch must be one non-empty line of at most 200 characters")
+def main() -> None:
+    """Validate the pitch, then write it to /output/entry.txt."""
+    if not PITCH.strip():
+        raise ValueError("pitch must not be empty or only white space")
+    if len(PITCH) > 200:
+        raise ValueError(f"pitch is {len(PITCH)} characters, over the 200 limit")
+    if "\n" in PITCH or "\r" in PITCH:
+        raise ValueError("pitch must fit on a single line")
+    if PITCH != PITCH.strip():
+        raise ValueError("pitch must not start or end with white space")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(PITCH)
+    print(f"wrote {len(PITCH)}-character pitch to /output/entry.txt")
 
 
-if __name__ == "__main__":  # run it
-    pitch_it()
+if __name__ == "__main__":
+    main()
